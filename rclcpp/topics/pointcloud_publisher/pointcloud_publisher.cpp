@@ -45,7 +45,7 @@ private:
     const int height = 100;
 
     sensor_msgs::msg::PointCloud2 cloud_msg;
-    cloud_msg.header.stamp = this->get_clock()->now();
+    cloud_msg.header.stamp = this->get_clock()->now().to_msg();
     cloud_msg.header.frame_id = "map";
     cloud_msg.height = height;
     cloud_msg.width = width;
@@ -59,6 +59,7 @@ private:
       "y", 1, sensor_msgs::msg::PointField::FLOAT32,
       "z", 1, sensor_msgs::msg::PointField::FLOAT32,
       "intensity", 1, sensor_msgs::msg::PointField::FLOAT32);
+    modifier.resize(static_cast<std::size_t>(width * height));
 
     sensor_msgs::PointCloud2Iterator<float> iter_x(cloud_msg, "x");
     sensor_msgs::PointCloud2Iterator<float> iter_y(cloud_msg, "y");
